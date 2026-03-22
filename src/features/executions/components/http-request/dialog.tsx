@@ -42,7 +42,7 @@ const formSchema = z.object({
       message:
         "Variable name can only contain letters, numbers, and underscores",
     }),
-  endpoint: z.url({ message: "Please enter a valid URL" }),
+  endpoint: z.string().min(1, { message: "Please enter a valid URL" }),
   method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]),
   body: z.string().optional(),
   //.refine(),
@@ -105,22 +105,18 @@ export const HttpRequestDialog = ({
             onSubmit={form.handleSubmit(handleSubmit)}
             className="space-y-8 mt-4"
           >
-             <FormField
+            <FormField
               control={form.control}
               name="variableName"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Variable Name</FormLabel>
                   <FormControl>
-                    <Input
-                      {...field}
-                      placeholder="My-Api-Call"
-                    />
+                    <Input {...field} placeholder="My-Api-Call" />
                   </FormControl>
                   <FormDescription>
-                   Use this name to reference the result in
-                   other nodes: {" "}
-                   {`{{${watchVarialbeName}.httpResponse.data}}`}
+                    Use this name to reference the result in other nodes:{" "}
+                    {`{{${watchVarialbeName}.httpResponse.data}}`}
                   </FormDescription>
                   <FormMessage />
                 </FormItem>

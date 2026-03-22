@@ -36,6 +36,13 @@ const triggerNodes: NodeTypeOption[] = [
       "Run the flow on clicking a button. Good for getting started quickly.",
     icon: MousePointer2Icon,
   },
+   {
+    type: NodeType.GOOGLE_FORM_TRIGGER,
+    label: "Google Form",
+    description:
+      "Run the flow when a Google Form is submitted",
+    icon: "/logos/googleform.svg",
+  },
 ];
 
 const executionsNodes: NodeTypeOption[] = [
