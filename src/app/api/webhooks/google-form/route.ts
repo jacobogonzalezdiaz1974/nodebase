@@ -14,23 +14,25 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    const body = await request.json()
-    
+    const body = await request.json();
+
     const formData = {
-        formId: body.formId,
-        formTitle: body. formTitle,
-        responseId: body.respondeId,
-        timestamp: body.timestamp,
-        respondentEmail: body.respondetEmail,
-        responses: body.responses,
-        raw: body,
-    }
-     await sendWorkflowExecution({
-        workflowId,
-        initialData: {
-            googleForm: formData,
-        }
-     })
+      formId: body.formId,
+      formTitle: body.formTitle,
+      responseId: body.respondeId,
+      timestamp: body.timestamp,
+      respondentEmail: body.respondetEmail,
+      responses: body.responses,
+      raw: body,
+    };
+    await sendWorkflowExecution({
+      workflowId,
+      initialData: {
+        googleForm: formData,
+      },
+    });
+
+    return NextResponse.json({ success: true }, { status: 200 });
   } catch (error) {
     console.error("Google form webhook Error:", error);
     return NextResponse.json(
